@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Kabuli Boli Rishte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#183D58; --blue:#1B4B6B; --deep:#102F46; --gold:#B59B5A; --ivory:#F7F1E6; --surface:#FFFDF8; --muted:#68757C; --line:#E6DDCD; --soft:#EEE7D8; --pattern:rgba(27,75,107,.09);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+button, select { font: inherit; }
+button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.site { background: var(--ivory); color: var(--ink); min-height: 100vh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: background .3s, color .3s; }
+.wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+.topline { background: var(--deep); color: var(--ivory); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; text-align: center; padding: 10px 20px; }
+.header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ivory) 94%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.navrow { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--blue); text-decoration: none; min-width: 210px; }
+.brandname { color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.05; letter-spacing: -.03em; }
+.brandname small { display: block; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 5px; }
+.navlinks { display: flex; align-items: center; gap: 26px; }
+.navlink { color: var(--ink); background: none; border: 0; padding: 8px 0; cursor: pointer; font-size: 13px; transition: color .2s; min-height: 36px; }
+.navlink:hover, .navlink.active { color: var(--gold); }
+.navactions { display: flex; align-items: center; gap: 10px; }
+.outline-button, .primary-button, .text-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; border-radius: 3px; padding: 0 19px; text-decoration: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: transform .2s, background .2s, color .2s; }
+.outline-button { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+.outline-button:hover { border-color: var(--gold); transform: translateY(-1px); }
+.primary-button { border: 1px solid var(--blue); background: var(--blue); color: #fff; }
+.primary-button:hover { background: var(--deep); border-color: var(--deep); transform: translateY(-1px); }
+.text-button { padding: 0 4px; border: 0; background: transparent; color: var(--ink); }
+.text-button:hover { color: var(--gold); }
+.selectors { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0 12px; border-top: 1px solid var(--line); }
+.selector-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.selector-label { color: var(--muted); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-right: 3px; }
+.chip { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 99px; padding: 6px 11px; cursor: pointer; font-size: 11px; transition: all .2s; min-height: 32px; }
+.chip:hover, .chip.selected { border-color: var(--blue); color: var(--blue); background: var(--soft); }
+.hero { position: relative; overflow: hidden; padding: 88px 0 82px; }
+.hero:before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 78% 35%, var(--pattern) 0, transparent 34%), linear-gradient(125deg, transparent 0 45%, var(--pattern) 45.1%, transparent 45.4%), linear-gradient(45deg, transparent 0 73%, var(--pattern) 73.1%, transparent 73.4%); opacity: .8; }
+.hero:after { content: ""; pointer-events: none; position: absolute; right: -10%; top: 8%; width: min(54vw, 660px); aspect-ratio: 1; border: 1px solid var(--pattern); transform: rotate(45deg); box-shadow: 0 0 0 36px var(--pattern), 0 0 0 72px transparent; opacity: .65; }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 65px; }
+.eyebrow { display: flex; align-items: center; gap: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: .15em; font-size: 10px; font-weight: 700; }
+.eyebrow:before { content: ""; width: 30px; height: 1px; background: var(--gold); }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.055em; font-size: clamp(48px, 6.2vw, 78px); line-height: .99; margin: 23px 0; color: var(--ink); }
+.hero-copy { max-width: 520px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.hero-ctas { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 28px 0 24px; }
+.dari { color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14px; }
+.hero-art { min-height: 390px; display: flex; align-items: center; justify-content: center; position: relative; }
+.art-frame { position: relative; width: min(100%, 430px); aspect-ratio: 1 / 1.02; background: linear-gradient(145deg, var(--deep), var(--blue)); overflow: hidden; }
+.art-frame:before, .art-frame:after { content: ""; position: absolute; border: 1px solid rgba(245,235,211,.26); transform: rotate(45deg); }
+.art-frame:before { width: 74%; height: 74%; top: 12%; left: 13%; }
+.art-frame:after { width: 54%; height: 54%; top: 22%; left: 23%; }
+.art-sun { position: absolute; width: 42%; aspect-ratio: 1; border-radius: 50%; top: 15%; right: 15%; background: linear-gradient(135deg, var(--gold), rgba(181,155,90,.12)); opacity: .78; }
+.art-hill { position: absolute; left: -5%; right: -5%; bottom: -9%; height: 54%; background: var(--ivory); clip-path: polygon(0 75%, 23% 33%, 38% 62%, 62% 15%, 100% 70%, 100% 100%, 0 100%); opacity: .92; }
+.art-hill.two { bottom: -20%; height: 49%; background: var(--gold); opacity: .7; clip-path: polygon(0 57%, 35% 25%, 58% 58%, 78% 30%, 100% 52%, 100% 100%, 0 100%); }
+.art-caption { position: absolute; z-index: 2; left: 22px; bottom: 21px; color: var(--deep); font-family: Georgia, serif; font-size: 13px; letter-spacing: .04em; }
+.art-ornament { position: absolute; top: 22px; left: 22px; color: rgba(255,255,255,.78); }
+.art-index { position: absolute; right: 22px; top: 24px; color: rgba(255,255,255,.68); font-size: 10px; letter-spacing: .15em; writing-mode: vertical-rl; }
+.section { padding: 76px 0; }
+.section-head { max-width: 660px; margin-bottom: 37px; }
+.section-kicker { color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; margin-bottom: 15px; }
+h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(34px, 4.2vw, 49px); line-height: 1.07; letter-spacing: -.04em; font-weight: 400; margin-bottom: 16px; }
+.section-lead { color: var(--muted); font-size: 15px; line-height: 1.8; max-width: 620px; }
+.trust-band { background: var(--deep); color: #F9F5EC; padding: 58px 0; }
+.trust-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 54px; align-items: center; }
+.trust-band h2 { color: #F9F5EC; }
+.trust-band .section-lead { color: rgba(249,245,236,.72); }
+.trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 25px; }
+.trust-item { padding: 19px 0; border-top: 1px solid rgba(255,255,255,.19); display: flex; gap: 14px; }
+.trust-icon { width: 30px; height: 30px; flex: 0 0 30px; border: 1px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-family: Georgia, serif; }
+.trust-item h3 { color: #F9F5EC; font-size: 14px; margin: 1px 0 6px; font-weight: 600; }
+.trust-item p { color: rgba(249,245,236,.65); font-size: 12px; line-height: 1.65; margin: 0; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
+.step { padding: 25px 23px 10px 0; position: relative; }
+.step:not(:last-child):after { content: ""; position: absolute; top: 0; right: 18px; height: 1px; width: 28px; background: var(--gold); }
+.step-number { color: var(--gold); font-family: Georgia, serif; font-size: 14px; margin-bottom: 27px; }
+.step h3 { font-family: Georgia, serif; font-size: 20px; font-weight: 400; line-height: 1.2; margin-bottom: 12px; }
+.step p { color: var(--muted); font-size: 13px; line-height: 1.75; max-width: 230px; }
+.prototype-note { display: inline-flex; gap: 9px; align-items: center; border: 1px solid var(--line); background: var(--surface); padding: 10px 13px; color: var(--muted); font-size: 11px; }
+.membership-section { background: var(--soft); }
+.country-bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 26px 0 24px; padding: 15px 18px; background: var(--surface); border: 1px solid var(--line); }
+.country-copy { color: var(--muted); font-size: 12px; }
+.country-copy strong { color: var(--ink); font-weight: 600; }
+.country-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.country-chip { border: 1px solid var(--line); color: var(--muted); background: transparent; padding: 7px 12px; border-radius: 99px; font-size: 11px; cursor: pointer; min-height: 32px; }
+.country-chip.selected { color: var(--blue); border-color: var(--blue); background: var(--soft); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; align-items: stretch; }
+.member-card { background: var(--surface); border: 1px solid var(--line); padding: 23px 19px 21px; display: flex; flex-direction: column; min-height: 260px; transition: transform .2s, box-shadow .2s; }
+.member-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(20,40,50,.08); }
+.member-card.featured { border-top: 3px solid var(--gold); }
+.member-label { color: var(--gold); text-transform: uppercase; letter-spacing: .12em; font-size: 9px; font-weight: 700; }
+.member-card h3 { font-family: Georgia, serif; font-weight: 400; font-size: 19px; margin: 15px 0 10px; min-height: 46px; }
+.price { color: var(--blue); font-family: Georgia, serif; font-size: 30px; letter-spacing: -.04em; }
+.member-card p { margin: 15px 0 21px; color: var(--muted); font-size: 12px; line-height: 1.7; flex: 1; }
+.learn-link { color: var(--blue); background: none; border: 0; padding: 0; text-align: left; font-size: 11px; font-weight: 700; cursor: pointer; min-height: 36px; }
+.learn-link:hover { color: var(--gold); }
+.waiver-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.info-box { background: var(--surface); border: 1px solid var(--line); padding: 24px; display: flex; gap: 16px; align-items: flex-start; }
+.info-mark { color: var(--gold); font-family: Georgia, serif; font-size: 25px; line-height: 1; }
+.info-box h3 { font-family: Georgia, serif; font-size: 19px; font-weight: 400; margin: 0 0 8px; }
+.info-box p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.safety-section { background: var(--deep); color: #F9F5EC; }
+.safety-section h2 { color: #F9F5EC; }
+.safety-section .section-lead { color: rgba(249,245,236,.7); }
+.safety-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+.safety-point { border-top: 1px solid rgba(255,255,255,.24); padding-top: 17px; }
+.safety-point strong { display: block; color: var(--gold); font-family: Georgia, serif; font-size: 17px; font-weight: 400; margin-bottom: 8px; }
+.safety-point span { color: rgba(249,245,236,.7); font-size: 12px; line-height: 1.7; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-question { width: 100%; text-align: left; display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; background: none; border: 0; color: var(--ink); cursor: pointer; font-family: Georgia, serif; font-size: 17px; min-height: 44px; align-items: center; }
+.faq-answer { color: var(--muted); font-size: 13px; line-height: 1.75; max-width: 720px; padding: 0 28px 18px 0; }
+.footer { background: var(--deep); color: #F9F5EC; padding: 48px 0 22px; }
+.footer-main { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 35px; padding-bottom: 38px; }
+.footer-brand { color: #F9F5EC; }
+.footer-brand p { color: rgba(249,245,236,.65); font-size: 12px; line-height: 1.7; max-width: 285px; margin: 16px 0; }
+.footer h3 { color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: .15em; margin: 5px 0 17px; }
+.footer-links { display: grid; gap: 11px; }
+.footer-links a, .footer-links button { color: rgba(249,245,236,.77); font-size: 12px; text-decoration: none; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-height: 32px; }
+.footer-links a:hover, .footer-links button:hover { color: var(--gold); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.2); padding-top: 17px; display: flex; justify-content: space-between; gap: 14px; color: rgba(249,245,236,.55); font-size: 10px; }
+.modal-backdrop { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(7,20,31,.66); }
+.modal-backdrop[hidden] { display: none; }
+.modal { width: min(430px, 100%); padding: 30px; background: var(--surface); color: var(--ink); box-shadow: 0 25px 80px rgba(0,0,0,.25); }
+.modal h2 { font-size: 30px; margin: 0 0 12px; }
+.modal p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.modal-close { float: right; border: 0; background: none; color: var(--muted); font-size: 23px; cursor: pointer; min-width: 36px; min-height: 36px; }
+@media (max-width: 900px) {
+  .navlinks { gap: 13px; }
+  .brand { min-width: 170px; }
+  .hero-grid { gap: 32px; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); row-gap: 18px; }
+  .trust-layout { gap: 30px; }
+}
+@media (max-width: 680px) {
+  .wrap { width: min(100% - 36px, 560px); }
+  .topline { font-size: 9px; }
+  .navrow { min-height: 68px; flex-wrap: wrap; gap: 10px; padding: 10px 0; }
+  .brand { min-width: 0; }
+  .brandname { font-size: 16px; }
+  .navlinks { order: 3; width: 100%; overflow-x: auto; gap: 20px; padding: 3px 0 2px; }
+  .navlink { white-space: nowrap; font-size: 12px; }
+  .navactions .outline-button { min-height: 38px; padding: 0 12px; font-size: 11px; }
+  .selectors { align-items: flex-start; flex-direction: column; }
+  .selector-label { min-width: 45px; }
+  .hero { padding: 56px 0 45px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+  h1 { font-size: clamp(45px, 13vw, 66px); }
+  .hero-copy { font-size: 14px; }
+  .hero-art { min-height: 300px; }
+  .art-frame { max-width: 340px; }
+  .section { padding: 56px 0; }
+  .trust-layout { grid-template-columns: 1fr; }
+  .trust-grid { grid-template-columns: 1fr 1fr; gap: 0 15px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step { padding-right: 13px; }
+  .step h3 { font-size: 17px; }
+  .country-bar { flex-direction: column; align-items: flex-start; }
+  .cards { gap: 10px; }
+  .member-card { padding: 18px 15px; }
+  .member-card h3 { font-size: 17px; }
+  .price { font-size: 26px; }
+  .waiver-grid { grid-template-columns: 1fr; }
+  .safety-points { grid-template-columns: 1fr; gap: 20px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+  .footer-about { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; }
+}
+@media (max-width: 390px) {
+  .trust-grid, .steps, .cards { grid-template-columns: 1fr; }
+  .member-card { min-height: 0; }
+  .hero-ctas { align-items: stretch; flex-direction: column; }
+  .hero-ctas > * { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="site" id="site" data-theme="yaad">
+  <div class="topline">A community-rooted matrimonial concept · Presentational prototype</div>
+
+  <header class="header">
+    <div class="wrap">
+      <div class="navrow">
+        <a class="brand" href="#home" aria-label="Kabuli Boli Rishte home">
+          <svg aria-hidden="true" width="36" height="36" viewBox="0 0 44 44" fill="none"><path d="M22 3 40 22 22 41 4 22 22 3Z" stroke="currentColor" stroke-width="1.4"/><path d="M22 10 33 22 22 34 11 22 22 10Z" stroke="currentColor" stroke-width="1.2"/><path d="M22 17v10M17 22h10" stroke="currentColor" stroke-width="1.2"/></svg>
+          <span class="brandname">Kabuli Boli Rishte<small>Afghan Sangat Matrimonial</small></span>
+        </a>
+        <nav class="navlinks" aria-label="Main navigation" id="navlinks"></nav>
+        <div class="navactions">
+          <button class="outline-button" id="signinBtn" type="button">Sign in <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="selectors" aria-label="Personalization controls">
+        <div class="selector-group" role="group" aria-label="Choose language" id="langGroup">
+          <span class="selector-label">Language</span>
+        </div>
+        <div class="selector-group" role="group" aria-label="Choose visual theme" id="themeGroup">
+          <span class="selector-label">Look</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow" id="heroEyebrow"></div>
+          <h1 id="heroHeadline"></h1>
+          <p class="hero-copy" id="heroIntro"></p>
+          <div class="hero-ctas">
+            <button class="primary-button" id="ctaPrimary" type="button"></button>
+            <button class="text-button" id="ctaSecondary" type="button"></button>
+          </div>
+          <div class="dari" id="heroNote"></div>
+        </div>
+        <div class="hero-art" aria-label="Abstract geometric Kabul-inspired landscape illustration">
+          <div class="art-frame">
+            <span class="art-ornament"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 44 44" fill="none"><path d="M22 3 40 22 22 41 4 22 22 3Z" stroke="currentColor" stroke-width="1.4"/><path d="M22 10 33 22 22 34 11 22 22 10Z" stroke="currentColor" stroke-width="1.2"/><path d="M22 17v10M17 22h10" stroke="currentColor" stroke-width="1.2"/></svg></span>
+            <span class="art-index">KABUL · YAAD</span>
+            <div class="art-sun"></div>
+            <div class="art-hill"></div>
+            <div class="art-hill two"></div>
+            <span class="art-caption">A place in the heart. A future in view.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-band" id="our-sangat">
+      <div class="wrap trust-layout">
+        <div>
+          <div class="section-kicker">Our sangat</div>
+          <h2 id="trustTitle"></h2>
+          <p class="section-lead" id="trustIntro"></p>
+          <p class="dari">Ba ham — together</p>
+        </div>
+        <div class="trust-grid" id="trustGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">A considered process</div>
+          <h2 id="howTitle"></h2>
+          <p class="section-lead">The intended experience brings together considered introductions, human insight, and family context. Everything below is illustrative and not currently available.</p>
+        </div>
+        <div class="steps" id="steps"></div>
+        <div style="margin-top: 28px">
+          <span class="prototype-note"><span aria-hidden="true">◇</span> Prototype only — no sign-up or matching is enabled.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section membership-section" id="membership">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Membership concept</div>
+          <h2 id="membershipTitle"></h2>
+          <p class="section-lead">Membership is free for the sangat — every tier below is free. This prototype does not create memberships yet.</p>
+        </div>
+        <div class="country-bar">
+          <div class="country-copy"><strong>Availability order concept</strong><br />Current first market: <strong id="countryCurrent">UK</strong></div>
+          <div class="country-list" role="group" aria-label="Select country order" id="countryList"></div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section class="section" id="waivers">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Access with care</div>
+          <h2>Room for individual circumstances.</h2>
+          <p class="section-lead">Access is free for every family, so that everyone can take part with dignity and care.</p>
+        </div>
+        <div class="waiver-grid">
+          <article class="info-box">
+            <span class="info-mark" aria-hidden="true">✳</span>
+            <div><h3>Hardship waivers</h3><p>Access is free for everyone, so no one is turned away for money. No waiver is needed — there is no fee to waive.</p></div>
+          </article>
+          <article class="info-box">
+            <span class="info-mark" aria-hidden="true">◇</span>
+            <div><h3>Free for all families</h3><p>Every tier is free for the sangat — no fees and no charges, for any family.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section safety-section" id="safety">
+      <div class="wrap">
+        <div class="section-kicker">Safety and respect</div>
+        <h2>A thoughtful foundation matters.</h2>
+        <p class="section-lead">Safety is a guiding principle for the service concept. The processes below are aspirations, not active checks or guarantees.</p>
+        <div class="safety-points">
+          <div class="safety-point"><strong>Clear boundaries</strong><span>Respectful conduct and family-aware guidance are envisioned as part of the experience.</span></div>
+          <div class="safety-point"><strong>Careful screening</strong><span>Screening is a planned concept only. No identity checks are performed by this prototype.</span></div>
+          <div class="safety-point"><strong>Privacy in mind</strong><span>No real profiles, sign-in, messages, or personal data collection are enabled here.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">A little more clarity</div>
+          <h2 id="faqTitle"></h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-about">
+          <div class="brand footer-brand">
+            <svg aria-hidden="true" width="36" height="36" viewBox="0 0 44 44" fill="none"><path d="M22 3 40 22 22 41 4 22 22 3Z" stroke="currentColor" stroke-width="1.4"/><path d="M22 10 33 22 22 34 11 22 22 10Z" stroke="currentColor" stroke-width="1.2"/><path d="M22 17v10M17 22h10" stroke="currentColor" stroke-width="1.2"/></svg>
+            <span class="brandname" style="color:#F9F5EC">Kabuli Boli Rishte<small style="color:rgba(249,245,236,.58)">Afghan Sangat Matrimonial</small></span>
+          </div>
+          <p style="color:rgba(249,245,236,.65);font-size:12px;line-height:1.7;max-width:285px;margin:16px 0">A premium matrimonial service concept rooted in the Kabul sangat and shaped around family, heritage, and thoughtful introductions.</p>
+          <p style="color:rgba(249,245,236,.65);font-size:12px;line-height:1.7">Email-only contact: <a href="mailto:manoharsinghinuk@gmail.com" id="footerEmail" style="color:var(--gold);text-decoration:none">manoharsinghinuk@gmail.com</a></p>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <div class="footer-links">
+            <button type="button" data-jump="how-it-works">How it works</button>
+            <button type="button" data-jump="our-sangat">Our sangat</button>
+            <button type="button" data-jump="safety">Safety</button>
+            <button type="button" data-jump="membership">Membership</button>
+          </div>
+        </div>
+        <div>
+          <h3>Information</h3>
+          <div class="footer-links" id="infoLinks"></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Kabuli Boli Rishte · Presentational prototype</span>
+        <span>Thoughtfully imagined for the Kabul sangat</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" aria-label="Close dialog" id="modalClose" type="button">×</button>
+      <div class="section-kicker">Prototype notice</div>
+      <h2 id="modal-title"></h2>
+      <p id="modalBody"></p>
+      <button class="primary-button" id="modalOk" type="button">Understood</button>
+    </section>
+  </div>
+</div>
+
+<script>
+var paletteOptions = {
+  yaad: { label: "Kabul Yaad", ink: "#183D58", blue: "#1B4B6B", deep: "#102F46", gold: "#B59B5A", ivory: "#F7F1E6", surface: "#FFFDF8", muted: "#68757C", line: "#E6DDCD", soft: "#EEE7D8", pattern: "rgba(27,75,107,.09)" },
+  dusk: { label: "Kabul at Dusk", ink: "#F7F0E4", blue: "#D9B879", deep: "#192F43", gold: "#E5C991", ivory: "#17293A", surface: "#20374A", muted: "#C3C8C6", line: "rgba(238,224,199,.19)", soft: "#294255", pattern: "rgba(221,190,133,.10)" },
+  lapis: { label: "Ivory and Lapis", ink: "#19354C", blue: "#244D70", deep: "#16334E", gold: "#A88845", ivory: "#F8F5ED", surface: "#FFFFFF", muted: "#697780", line: "#DCE2E4", soft: "#E9EFF1", pattern: "rgba(36,77,112,.08)" }
+};
+var copy = {
+  "English": {
+    nav: ["Browse", "Our Sangat", "Safety", "Membership"],
+    eyebrow: "A considered introduction, rooted in Kabul",
+    headline: "A meeting of hearts.<br />A bond of heritage.",
+    intro: "A thoughtful matrimonial service for Afghan Sikh and Hindu families of the Kabul sangat—built around family, culture, and the next chapter.",
+    primary: "Explore membership",
+    secondary: "Discover our approach",
+    note: "Khush amaded — welcome",
+    trustTitle: "Rooted in sangat. Made for families.",
+    trustIntro: "A community-first idea shaped by the values and connections that bring generations together.",
+    howTitle: "A thoughtful path to connection",
+    membershipTitle: "Membership, with care",
+    faqTitle: "A few things families ask"
+  },
+  "ਪੰਜਾਬੀ": {
+    nav: ["ਰਿਸ਼ਤੇ ਵੇਖੋ", "ਸਾਡੀ ਸੰਗਤ", "ਸੁਰੱਖਿਆ", "ਮੈਂਬਰਸ਼ਿਪ"],
+    eyebrow: "ਕਾਬੁਲ ਦੀਆਂ ਯਾਦਾਂ ਨਾਲ ਜੁੜੀ ਇੱਕ ਸੋਚ-ਸਮਝ ਵਾਲੀ ਜਾਣ-ਪਛਾਣ",
+    headline: "ਦਿਲਾਂ ਦਾ ਮਿਲਾਪ।<br />ਵਿਰਸੇ ਦਾ ਨਾਤਾ।",
+    intro: "ਕਾਬੁਲ ਸੰਗਤ ਦੇ ਅਫ਼ਗਾਨ ਸਿੱਖ ਅਤੇ ਹਿੰਦੂ ਪਰਿਵਾਰਾਂ ਲਈ ਇੱਕ ਸੋਚ-ਸਮਝ ਵਾਲੀ ਰਿਸ਼ਤਾ ਸੇਵਾ—ਪਰਿਵਾਰ, ਸੱਭਿਆਚਾਰ ਅਤੇ ਨਵੇਂ ਸਫ਼ਰ ਨੂੰ ਨਾਲ ਲੈ ਕੇ।",
+    primary: "ਮੈਂਬਰਸ਼ਿਪ ਵੇਖੋ",
+    secondary: "ਸਾਡਾ ਤਰੀਕਾ ਜਾਣੋ",
+    note: "ਖੁਸ਼ ਆਮدید — ਜੀ ਆਇਆਂ ਨੂੰ",
+    trustTitle: "ਸੰਗਤ ਨਾਲ ਜੁੜੇ। ਪਰਿਵਾਰਾਂ ਲਈ।",
+    trustIntro: "ਇੱਕ ਭਾਈਚਾਰਾ-ਕੇਂਦਰਿਤ ਵਿਚਾਰ, ਜੋ ਪੀੜ੍ਹੀਆਂ ਨੂੰ ਜੋੜਨ ਵਾਲੀਆਂ ਕਦਰਾਂ ਅਤੇ ਰਿਸ਼ਤਿਆਂ ਤੋਂ ਪ੍ਰੇਰਿਤ ਹੈ।",
+    howTitle: "ਜੁੜਨ ਦਾ ਇੱਕ ਸੋਚਿਆ-ਸਮਝਿਆ ਰਾਹ",
+    membershipTitle: "ਦੇਖਭਾਲ ਨਾਲ ਮੈਂਬਰਸ਼ਿਪ",
+    faqTitle: "ਪਰਿਵਾਰਾਂ ਦੇ ਕੁਝ ਸਵਾਲ"
+  },
+  "हिन्दी": {
+    nav: ["परिचय देखें", "हमारी संगत", "सुरक्षा", "सदस्यता"],
+    eyebrow: "काबुल की यादों से जुड़ा एक विचारशील परिचय",
+    headline: "दिलों का मिलन।<br />विरासत का बंधन।",
+    intro: "काबुल संगत के अफ़ग़ान सिख और हिंदू परिवारों के लिए एक विचारशील वैवाहिक सेवा—परिवार, संस्कृति और नए सफ़र को साथ लेकर।",
+    primary: "सदस्यता देखें",
+    secondary: "हमारा तरीका जानें",
+    note: "ख़ुश आमदीद — स्वागत है",
+    trustTitle: "संगत से जुड़ा। परिवारों के लिए।",
+    trustIntro: "पीढ़ियों को जोड़ने वाले मूल्यों और रिश्तों से प्रेरित, समुदाय-केंद्रित विचार।",
+    howTitle: "जुड़ने का एक सोच-समझा रास्ता",
+    membershipTitle: "देखभाल के साथ सदस्यता",
+    faqTitle: "परिवारों के कुछ सवाल"
+  }
+};
+var steps = [
+  { number: "01", title: "A family-minded introduction", text: "A considered profile experience designed with family context and community values in mind." },
+  { number: "02", title: "Screening and thoughtful matching", text: "The concept pairs careful screening with considered introductions. These processes are not live in this prototype." },
+  { number: "03", title: "Human guidance, when chosen", text: "Optional premium support is envisioned with human Kabuli women matchmakers." },
+  { number: "04", title: "A conversation at your pace", text: "Reminders and conversation tools are part of the vision—not active services in this prototype." }
+];
+var memberships = [
+  { name: "Profile access", price: "Free", label: "Free access", description: "Free profile access. Logged-out visitors would see a blurred preview.", featured: false },
+  { name: "Basic", price: "Free", label: "Free tier", description: "A free membership tier, presented for planning and discussion.", featured: false },
+  { name: "Plus", price: "Free", label: "Free tier", description: "A free membership tier, presented for planning and discussion.", featured: true },
+  { name: "Personal Matchmaker", price: "Free", label: "Free tier", description: "Envisioned support with a human Kabuli woman matchmaker, free for all members.", featured: false }
+];
+var faqs = [
+  { question: "Is this service accepting members?", answer: "No. This is a presentational prototype. Membership, matching, screening, and support services are not live." },
+  { question: "How would the service be funded?", answer: "The service is free for the sangat, with no charges. Profile access and every membership tier are free." },
+  { question: "Can hardship waivers be considered?", answer: "Access is free for everyone, so no one is turned away for money. No waiver is needed — there is no fee to waive." }
+];
+var trustItems = [
+  ["✳", "Family-minded by design", "A thoughtful concept shaped around families and meaningful introductions."],
+  ["◇", "Human guidance", "Premium support is envisioned with human Kabuli women matchmakers."],
+  ["⌂", "Community at heart", "Created with Afghan Sikh and Hindu families of the Kabul sangat in mind."],
+  ["◈", "Privacy considered", "Privacy-first principles inform the prototype experience; no real profiles are shown."]
+];
+
+var state = { theme: "yaad", language: "English", country: "UK", active: "home", modal: "", openFaq: 0 };
+
+function applyTheme(){
+  var c = paletteOptions[state.theme];
+  var r = document.documentElement.style;
+  r.setProperty("--ink", c.ink); r.setProperty("--blue", c.blue); r.setProperty("--deep", c.deep);
+  r.setProperty("--gold", c.gold); r.setProperty("--ivory", c.ivory); r.setProperty("--surface", c.surface);
+  r.setProperty("--muted", c.muted); r.setProperty("--line", c.line); r.setProperty("--soft", c.soft);
+  r.setProperty("--pattern", c.pattern);
+  document.getElementById("site").setAttribute("data-theme", state.theme);
+  var chips = document.querySelectorAll("#themeGroup .chip");
+  chips.forEach(function(ch){
+    var on = ch.getAttribute("data-theme-key") === state.theme;
+    ch.classList.toggle("selected", on); ch.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+function jumpTo(section){
+  state.active = section;
+  renderNav();
+  var el = document.getElementById(section);
+  if (el) el.scrollIntoView({ behavior: "smooth" });
+}
+function renderNav(){
+  var text = copy[state.language];
+  var sections = ["how-it-works","our-sangat","safety","membership"];
+  var nav = document.getElementById("navlinks");
+  nav.innerHTML = "";
+  text.nav.forEach(function(label, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "navlink" + (state.active === sections[i] ? " active" : "");
+    b.textContent = label;
+    b.addEventListener("click", function(){ jumpTo(sections[i]); });
+    nav.appendChild(b);
+  });
+}
+function renderLanguage(){
+  var text = copy[state.language];
+  document.getElementById("heroEyebrow").textContent = text.eyebrow;
+  document.getElementById("heroHeadline").innerHTML = text.headline;
+  document.getElementById("heroIntro").textContent = text.intro;
+  document.getElementById("ctaPrimary").innerHTML = "";
+  document.getElementById("ctaPrimary").appendChild(document.createTextNode(text.primary + " "));
+  var arr1 = document.createElement("span"); arr1.setAttribute("aria-hidden","true"); arr1.textContent = "→";
+  document.getElementById("ctaPrimary").appendChild(arr1);
+  document.getElementById("ctaSecondary").innerHTML = "";
+  document.getElementById("ctaSecondary").appendChild(document.createTextNode(text.secondary + " "));
+  var arr2 = document.createElement("span"); arr2.setAttribute("aria-hidden","true"); arr2.textContent = "↗";
+  document.getElementById("ctaSecondary").appendChild(arr2);
+  document.getElementById("heroNote").textContent = text.note;
+  document.getElementById("trustTitle").textContent = text.trustTitle;
+  document.getElementById("trustIntro").textContent = text.trustIntro;
+  document.getElementById("howTitle").textContent = text.howTitle;
+  document.getElementById("membershipTitle").textContent = text.membershipTitle;
+  document.getElementById("faqTitle").textContent = text.faqTitle;
+  var chips = document.querySelectorAll("#langGroup .chip");
+  chips.forEach(function(ch){
+    var on = ch.getAttribute("data-lang") === state.language;
+    ch.classList.toggle("selected", on); ch.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  renderNav();
+}
+function setModal(m){
+  state.modal = m;
+  var bd = document.getElementById("modalBackdrop");
+  if (!m) { bd.hidden = true; return; }
+  var title, body;
+  if (m === "signin") { title = "Sign-in is not enabled."; body = "This is a presentational prototype. Authentication and account access are not available."; }
+  else if (m === "membership") { title = "Membership is not live."; body = "Membership is free, and details are shown for information only. No application or service booking can be made here yet."; }
+  else { title = m + " information"; body = "This prototype does not contain finalized legal or policy documents. Please contact the team by email for general enquiries."; }
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modalBody").textContent = body;
+  bd.hidden = false;
+}
+function renderFaq(){
+  var list = document.getElementById("faqList");
+  list.innerHTML = "";
+  faqs.forEach(function(item, index){
+    var wrap = document.createElement("div"); wrap.className = "faq-item";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "faq-question";
+    btn.setAttribute("aria-expanded", state.openFaq === index ? "true" : "false");
+    btn.appendChild(document.createTextNode(item.question));
+    var sign = document.createElement("span"); sign.setAttribute("aria-hidden","true"); sign.textContent = state.openFaq === index ? "−" : "+";
+    btn.appendChild(sign);
+    btn.addEventListener("click", function(){ state.openFaq = (state.openFaq === index ? -1 : index); renderFaq(); });
+    wrap.appendChild(btn);
+    if (state.openFaq === index) {
+      var ans = document.createElement("div"); ans.className = "faq-answer"; ans.textContent = item.answer;
+      wrap.appendChild(ans);
+    }
+    list.appendChild(wrap);
+  });
+}
+function renderCountry(){
+  document.getElementById("countryCurrent").textContent = state.country;
+  var list = document.getElementById("countryList");
+  list.innerHTML = "";
+  ["UK","Europe","USA","India"].forEach(function(item, index){
+    var b = document.createElement("button"); b.type = "button";
+    b.className = "country-chip" + (state.country === item ? " selected" : "");
+    b.setAttribute("aria-pressed", state.country === item ? "true" : "false");
+    b.setAttribute("aria-label", "Set " + item + " as first in availability order" + (index > 0 ? ", prototype only" : ""));
+    b.textContent = item;
+    b.addEventListener("click", function(){ state.country = item; renderCountry(); });
+    list.appendChild(b);
+  });
+}
+function init(){
+  // language chips
+  var lg = document.getElementById("langGroup");
+  Object.keys(copy).forEach(function(item){
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("data-lang", item);
+    b.textContent = item;
+    b.addEventListener("click", function(){ state.language = item; renderLanguage(); });
+    lg.appendChild(b);
+  });
+  // theme chips
+  var tg = document.getElementById("themeGroup");
+  Object.keys(paletteOptions).forEach(function(key){
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.setAttribute("data-theme-key", key);
+    b.textContent = paletteOptions[key].label;
+    b.addEventListener("click", function(){ state.theme = key; applyTheme(); });
+    tg.appendChild(b);
+  });
+  // trust grid
+  var tg2 = document.getElementById("trustGrid");
+  trustItems.forEach(function(t){
+    var d = document.createElement("div"); d.className = "trust-item";
+    var ic = document.createElement("div"); ic.className = "trust-icon"; ic.setAttribute("aria-hidden","true"); ic.textContent = t[0];
+    var inner = document.createElement("div");
+    var h = document.createElement("h3"); h.textContent = t[1];
+    var p = document.createElement("p"); p.textContent = t[2];
+    inner.appendChild(h); inner.appendChild(p);
+    d.appendChild(ic); d.appendChild(inner);
+    tg2.appendChild(d);
+  });
+  // steps
+  var st = document.getElementById("steps");
+  steps.forEach(function(s){
+    var a = document.createElement("article"); a.className = "step";
+    var n = document.createElement("div"); n.className = "step-number"; n.textContent = s.number;
+    var h = document.createElement("h3"); h.textContent = s.title;
+    var p = document.createElement("p"); p.textContent = s.text;
+    a.appendChild(n); a.appendChild(h); a.appendChild(p);
+    st.appendChild(a);
+  });
+  // membership cards
+  var cards = document.getElementById("cards");
+  memberships.forEach(function(m){
+    var a = document.createElement("article"); a.className = "member-card" + (m.featured ? " featured" : "");
+    var lab = document.createElement("span"); lab.className = "member-label"; lab.textContent = m.label;
+    var h = document.createElement("h3"); h.textContent = m.name;
+    var pr = document.createElement("div"); pr.className = "price"; pr.textContent = m.price;
+    var p = document.createElement("p"); p.textContent = m.description;
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "learn-link";
+    btn.innerHTML = "Learn more ";
+    var sp = document.createElement("span"); sp.setAttribute("aria-hidden","true"); sp.textContent = "→"; btn.appendChild(sp);
+    btn.addEventListener("click", function(){ setModal("membership"); });
+    a.appendChild(lab); a.appendChild(h); a.appendChild(pr); a.appendChild(p); a.appendChild(btn);
+    cards.appendChild(a);
+  });
+  // info links
+  var il = document.getElementById("infoLinks");
+  ["Privacy","Terms","Cookies","Refunds","FAQ"].forEach(function(label){
+    var b = document.createElement("button"); b.type = "button"; b.textContent = label;
+    b.addEventListener("click", function(){ setModal(label); });
+    il.appendChild(b);
+  });
+  document.getElementById("signinBtn").addEventListener("click", function(){ setModal("signin"); });
+  document.getElementById("ctaPrimary").addEventListener("click", function(){ jumpTo("membership"); });
+  document.getElementById("ctaSecondary").addEventListener("click", function(){ jumpTo("how-it-works"); });
+  document.querySelectorAll("[data-jump]").forEach(function(b){
+    b.addEventListener("click", function(){ jumpTo(b.getAttribute("data-jump")); });
+  });
+  document.getElementById("modalClose").addEventListener("click", function(){ setModal(""); });
+  document.getElementById("modalOk").addEventListener("click", function(){ setModal(""); });
+  document.getElementById("modalBackdrop").addEventListener("mousedown", function(e){ if (e.target === e.currentTarget) setModal(""); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && state.modal) setModal(""); });
+
+  applyTheme(); renderLanguage(); renderCountry(); renderFaq();
+}
+init();
+</script>
+</body>
+</html>
